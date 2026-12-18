@@ -1,0 +1,73 @@
+name: Publish site
+
+# Runs when you publish this week's release with your songs, when the page files change,
+# or when you press "Run workflow" on the Actions tab.
+on:
+  release:
+    types: [published, edited]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.songs.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download this week's songs from the newest release
+        id: songs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _site/songs
+          TAG=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=50" --jq '[.[] | select(.draft|not) | select(.prerelease|not)][0].tag_name // empty')
+          NAME=""
+          if [ -n "$TAG" ]; then
+            NAME=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.name // ""')
+            gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D _site/songs
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          python3 .github/scripts/build_site.py "$NAME"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  # After a new week goes live, delete the older weeks' releases and their songs.
+  remove-old-weeks:
+    if: github.event_name == 'release' && github.event.action == 'published' && needs.build.outputs.tag != ''
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      KEEP: ${{ needs.build.outputs.tag }}
+    steps:
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft|not) | .tag_name' |
+          while read -r t; do
+            if [ "$t" != "$KEEP" ]; then
+              echo "Removing old week: $t"
+              gh release delete "$t" -R "$GITHUB_REPOSITORY" --cleanup-tag --yes
+            fi
+          done
