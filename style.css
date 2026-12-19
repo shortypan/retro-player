@@ -1,4 +1,4 @@
-/* ---------- Color schemes (used by the Classic skin) ---------- */
+/* ---------- Color schemes ---------- */
 body[data-colors="chrome"] {
   --desk: radial-gradient(ellipse at top, #3b4660, #11141c 70%);
   --win: linear-gradient(180deg, #e9ecf2 0%, #b9bfcb 45%, #9aa1af 55%, #cfd4dd 100%);
@@ -108,6 +108,55 @@ body[data-colors="beige"] {
   --vis-hue: 220; --vis-spread: 120; --vis-sat: 80; --vis-bg: 0,0,0;
 }
 
+body[data-colors="miami"] {
+  --desk: radial-gradient(ellipse at top, #ff7eb3 0%, #6a2c91 45%, #120626 80%);
+  --win: linear-gradient(180deg, #2b1050, #1a0833);
+  --hi: #ff9ad5; --lo: #0a0216;
+  --title: linear-gradient(90deg, #ff4fa3, #ff9a3c, #2de2e6); --title-fg: #1a0833;
+  --lcd: #0d0420; --lcd-fg: #2de2e6; --lcd-dim: #163a4a;
+  --btn: linear-gradient(#ff7eb3, #c23a7a); --btn-fg: #1a0833; --btn-edge: #ffd1e8;
+  --accent: #2de2e6; --track: #0a0216;
+  --list: #0d0420; --list-fg: #ffb8dc; --list-cur: #ff4fa3; --list-cur-fg: #1a0833;
+  --font: "Trebuchet MS", "Segoe UI", sans-serif; --radius: 10px;
+  --vis-hue: 320; --vis-spread: 140; --vis-sat: 100; --vis-bg: 10,2,24;
+}
+body[data-colors="arcade"] {
+  --desk: radial-gradient(ellipse at top, #3a1d8a, #0c0626 75%);
+  --win: linear-gradient(180deg, #24135e, #140a3a);
+  --hi: #7d5cff; --lo: #05021a;
+  --title: linear-gradient(90deg, #ffd23a, #ff7a1a); --title-fg: #24135e;
+  --lcd: #07031a; --lcd-fg: #ffd23a; --lcd-dim: #3a2a10;
+  --btn: linear-gradient(#ff4f4f, #b81f3a); --btn-fg: #fff6d0; --btn-edge: #ffd23a;
+  --accent: #ffd23a; --track: #05021a;
+  --list: #07031a; --list-fg: #c9b8ff; --list-cur: #ffd23a; --list-cur-fg: #24135e;
+  --font: "Courier New", ui-monospace, monospace; --radius: 4px;
+  --vis-hue: 45; --vis-spread: 230; --vis-sat: 100; --vis-bg: 6,2,20;
+}
+body[data-colors="vapor"] {
+  --desk: linear-gradient(180deg, #ffb8e0 0%, #b8c4ff 55%, #8af2f2 100%);
+  --win: linear-gradient(180deg, #fdf2ff, #e3e8ff);
+  --hi: #ffffff; --lo: #9a8ad8;
+  --title: linear-gradient(90deg, #ff71ce, #b967ff, #01cdfe); --title-fg: #ffffff;
+  --lcd: #241a4a; --lcd-fg: #05ffa1; --lcd-dim: #3a3270;
+  --btn: linear-gradient(#ffffff, #e0d4ff); --btn-fg: #5a3a9a; --btn-edge: #b967ff;
+  --accent: #ff71ce; --track: #c9b8f0;
+  --list: #ffffff; --list-fg: #5a3a9a; --list-cur: #b967ff; --list-cur-fg: #ffffff;
+  --font: "Trebuchet MS", Verdana, sans-serif; --radius: 12px;
+  --vis-hue: 290; --vis-spread: 120; --vis-sat: 95; --vis-bg: 20,10,40;
+}
+body[data-colors="tv"] {
+  --desk: radial-gradient(ellipse at top, #e86a33 0%, #7a3a1a 50%, #2a140a 85%);
+  --win: linear-gradient(180deg, #f2e2c0, #d9c296);
+  --hi: #fff6e0; --lo: #7a5a2a;
+  --title: linear-gradient(90deg, #e86a33 0 25%, #f2b134 25% 50%, #3a8a7a 50% 75%, #2a4a7a 75%); --title-fg: #fff6e0;
+  --lcd: #1e2a20; --lcd-fg: #f2b134; --lcd-dim: #3a3a1a;
+  --btn: linear-gradient(#a0522d, #6e3418); --btn-fg: #fff0d0; --btn-edge: #3a1a08;
+  --accent: #e86a33; --track: #7a5a2a;
+  --list: #fff8ea; --list-fg: #4a2a10; --list-cur: #3a8a7a; --list-cur-fg: #fff;
+  --font: Georgia, "Times New Roman", serif; --radius: 14px;
+  --vis-hue: 20; --vis-spread: 160; --vis-sat: 85; --vis-bg: 24,12,6;
+}
+
 /* ---------- Layout ---------- */
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; min-height: 100%; }
@@ -189,158 +238,8 @@ input[type=range]::-moz-range-thumb { width: 26px; height: 16px; border-radius: 
 .card .sw { height: 54px; display: flex; align-items: center; justify-content: center; font-size: 26px; }
 #lookTabs button { font-weight: 700; }
 
-/* ---------- Skins: each one changes the whole player ---------- */
 .win { position: relative; }
-.deco { display: none; }
-body[data-shape="saucer"] .deco-saucer, body[data-shape="head"] .deco-head,
-body[data-shape="tomb"] .deco-tomb, body[data-shape="lab"] .deco-lab { display: block; }
-@media (prefers-reduced-motion: reduce) { .deco, .deco * { animation: none !important; } }
-
-/* ===== Saucer: a flying saucer with a glass dome, rim lights and a tractor-beam visualizer ===== */
-body[data-shape="saucer"] {
-  --desk: radial-gradient(circle at 20% 15%, #fff 0 1px, transparent 2px) 0 0/90px 90px, radial-gradient(circle at 70% 60%, #cfe 0 1px, transparent 2px) 0 0/130px 130px, radial-gradient(ellipse at bottom, #0d2a2a, #020608 70%);
-  --win: linear-gradient(180deg, #d9e2e6 0%, #8a979e 40%, #5d6970 60%, #b5c1c7 100%);
-  --hi: #f4fbff; --lo: #2a3236;
-  --title: transparent; --title-fg: #b6ffe0;
-  --lcd: #021a12; --lcd-fg: #7dffcb; --lcd-dim: #0b3a2a;
-  --btn: radial-gradient(circle at 40% 30%, #eaf2f4, #7f8c92); --btn-fg: #0c3d2c; --btn-edge: #2a3236;
-  --accent: #39ff9e; --track: #1d2a2e;
-  --list: #020f0b; --list-fg: #7dffcb; --list-cur: #39ff9e; --list-cur-fg: #02140c;
-  --font: Orbitron, "Trebuchet MS", sans-serif; --radius: 12px;
-  --vis-hue: 150; --vis-spread: 70; --vis-sat: 100; --vis-bg: 0,8,6;
-}
-body[data-shape="saucer"] #w-main { margin-top: 70px; border-radius: 50% / 34%; padding: 26px 34px 34px; border: 2px solid #2a3236;
-  box-shadow: inset 0 6px 10px #ffffffaa, inset 0 -10px 16px #0007, 0 0 40px #39ff9e33, 0 18px 30px #000a; }
-body[data-shape="saucer"] #w-main .titlebar { justify-content: center; text-shadow: 0 0 8px #39ff9e; }
-body[data-shape="saucer"] #w-main .titlebar .grip { display: none; }
-body[data-shape="saucer"] .dome { position: absolute; left: 50%; top: -66px; width: 150px; height: 88px; transform: translateX(-50%); z-index: -1; }
-body[data-shape="saucer"] .dome svg { width: 100%; height: 100%; display: block; }
-.dome .alien { fill: #8fd9a8; animation: bob 3s ease-in-out infinite; transform-origin: 60px 60px; }
-.dome .eye { fill: #04120a; }
-@keyframes bob { 50% { transform: translateY(-3px) rotate(-3deg); } }
-body[data-shape="saucer"] .lights { position: absolute; left: 12%; right: 12%; bottom: 8px; display: flex; justify-content: space-between; pointer-events: none; }
-.lights i { width: 9px; height: 9px; border-radius: 50%; background: #39ff9e; box-shadow: 0 0 8px #39ff9e; animation: blink 1.2s infinite; }
-.lights i:nth-child(odd) { background: #ffe14d; box-shadow: 0 0 8px #ffe14d; }
-.lights i:nth-child(1) { animation-delay: 0s } .lights i:nth-child(2) { animation-delay: .13s } .lights i:nth-child(3) { animation-delay: .26s }
-.lights i:nth-child(4) { animation-delay: .39s } .lights i:nth-child(5) { animation-delay: .52s } .lights i:nth-child(6) { animation-delay: .65s }
-.lights i:nth-child(7) { animation-delay: .78s } .lights i:nth-child(8) { animation-delay: .91s } .lights i:nth-child(9) { animation-delay: 1.04s }
-@keyframes blink { 50% { opacity: .2; box-shadow: none; } }
-body[data-shape="saucer"] .transport { justify-content: center; }
-body[data-shape="saucer"] .transport .spacer { display: none; }
-body[data-shape="saucer"] .transport button, body[data-shape="saucer"] .transport .eject { border-radius: 50%; min-width: 38px; width: 38px; }
-body[data-shape="saucer"] .transport .toggle { width: auto; border-radius: 19px; }
-body[data-shape="saucer"] #w-viz { clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%); padding-top: 0; margin-top: -8px;
-  background: linear-gradient(180deg, #7dffcbcc, #39ff9e22 70%, #39ff9e11); border: 0; box-shadow: none; }
-body[data-shape="saucer"] #w-viz .titlebar { margin: 0 17%; justify-content: center; }
-body[data-shape="saucer"] #w-viz .grip { display: none; }
-body[data-shape="saucer"] #w-viz .viz-wrap { margin: 6px 6%; }
-body[data-shape="saucer"] #w-list, body[data-shape="saucer"] #w-look { border-radius: 18px; }
-
-/* ===== Head: the player is a big cartoon head wearing headphones ===== */
-body[data-shape="head"] {
-  --desk: repeating-radial-gradient(circle at 50% 30%, #ffcf3f 0 30px, #ffbf1f 30px 60px);
-  --win: radial-gradient(ellipse at 40% 30%, #c38bff, #8f4fe0 70%);
-  --hi: #e3c8ff; --lo: #3b1470;
-  --title: #2b0f55; --title-fg: #ffe14d;
-  --lcd: #1b0638; --lcd-fg: #ffe14d; --lcd-dim: #44207a;
-  --btn: linear-gradient(#ffffff, #e6e6ee); --btn-fg: #3b1470; --btn-edge: #3b1470;
-  --accent: #ff4fa3; --track: #3b1470;
-  --list: #fff8e6; --list-fg: #3b1470; --list-cur: #ff4fa3; --list-cur-fg: #fff;
-  --font: Fredoka, "Trebuchet MS", sans-serif; --radius: 18px;
-  --vis-hue: 280; --vis-spread: 100; --vis-sat: 100; --vis-bg: 20,4,40;
-}
-body[data-shape="head"] #w-main { margin: 58px 22px 0; border-radius: 48% 48% 44% 44% / 40% 40% 34% 34%; padding: 30px 26px 34px;
-  border: 4px solid #3b1470; box-shadow: inset -14px -18px 0 #0002, 0 12px 24px #0006; }
-body[data-shape="head"] #w-main .titlebar { width: 70%; margin: 0 auto; border-radius: 12px; }
-body[data-shape="head"] .hair { position: absolute; left: 6%; right: 6%; top: -44px; height: 62px; z-index: -1; }
-.hair svg { width: 100%; height: 100%; display: block; } .hair path { fill: #2b0f55; }
-body[data-shape="head"] .phones { position: absolute; inset: 0; pointer-events: none; }
-.phones .band { position: absolute; left: -16px; right: -16px; top: -36px; height: 60%; border: 12px solid #1a1a1a; border-bottom: 0; border-radius: 50% 50% 0 0 / 70% 70% 0 0; }
-.phones .cup { position: absolute; top: 34%; width: 34px; height: 92px; border-radius: 16px; background: linear-gradient(90deg, #333, #111); border: 3px solid #000; }
-.phones .cup::after { content: ""; position: absolute; inset: 12px 7px; border-radius: 9px; background: #ff4fa3; box-shadow: 0 0 10px #ff4fa3; }
-.phones .cup.l { left: -34px; } .phones .cup.r { right: -34px; }
-body[data-shape="head"] .face { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 8px 0 2px; }
-.face .eye { position: relative; width: 62px; height: 62px; border-radius: 50%; background: #fff; border: 4px solid #3b1470; overflow: hidden; }
-.face .eye i { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: #1b0638;
-  box-shadow: inset 6px -6px 0 #44207a; }
-.face .eye i::after { content: ""; position: absolute; left: 5px; top: 4px; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
-.face .nose { width: 22px; height: 30px; border-radius: 50% 50% 45% 45%; background: #a56cf0; border: 3px solid #3b1470; margin-top: 30px; }
-body[data-shape="head"] .transport { background: #3b0a2a; border: 4px solid #3b1470; border-radius: 14px 14px 40px 40px; padding: 8px 10px 14px; gap: 3px; justify-content: center; }
-body[data-shape="head"] .transport .spacer { display: none; }
-body[data-shape="head"] .transport button, body[data-shape="head"] .transport .eject { background: #fff; border: 1px solid #ccc; border-radius: 4px 4px 10px 10px; min-width: 34px; }
-body[data-shape="head"] .main-body { grid-template-columns: 40% 1fr; }
-
-/* ===== Tomb: carved stone, torches and glyphs ===== */
-body[data-shape="tomb"] {
-  --desk: radial-gradient(ellipse at top, #3a2c1c, #0d0906 75%);
-  --win: radial-gradient(circle at 30% 20%, #ffffff10 0 2px, transparent 3px) 0 0/23px 19px,
-         radial-gradient(circle at 70% 60%, #00000022 0 2px, transparent 3px) 0 0/17px 29px,
-         linear-gradient(160deg, #9a8a6e, #6e604a 60%, #5a4e3a);
-  --hi: #c9b796; --lo: #2a2116;
-  --title: linear-gradient(#3a2e1e, #241b10); --title-fg: #f3c75a;
-  --lcd: #1a1108; --lcd-fg: #ffb63a; --lcd-dim: #4a3214;
-  --btn: linear-gradient(#b4a383, #85765c); --btn-fg: #2a1d0a; --btn-edge: #2a2116;
-  --accent: #ffb63a; --track: #2a2116;
-  --list: #1a1108; --list-fg: #e8d3a6; --list-cur: #8a5a14; --list-cur-fg: #ffe3a0;
-  --font: Cinzel, Georgia, serif; --radius: 2px;
-  --vis-hue: 30; --vis-spread: 30; --vis-sat: 100; --vis-bg: 12,7,2;
-}
-body[data-shape="tomb"] .win { border: 6px ridge #7a6a50; box-shadow: inset 0 0 18px #0009, 0 10px 24px #000c; }
-body[data-shape="tomb"] .titlebar { height: 34px; letter-spacing: .25em; font-size: 12px; }
-body[data-shape="tomb"] .titlebar .grip { background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px); height: 3px; }
-body[data-shape="tomb"] .lcd { box-shadow: inset 2px 2px 6px #000, 0 0 0 2px #5a4e3a; }
-body[data-shape="tomb"] .transport button, body[data-shape="tomb"] .transport .eject { text-shadow: 0 1px 0 #d8c8a8; box-shadow: inset 1px 1px 0 #e0d0b0, inset -2px -2px 0 #0004; }
-.torch { position: relative; width: 14px; height: 26px; flex: none; }
-.torch::before { content: ""; position: absolute; left: 4px; bottom: 0; width: 6px; height: 12px; background: #4a3214; border-radius: 1px; }
-.torch i { position: absolute; left: 1px; bottom: 10px; width: 12px; height: 16px; border-radius: 50% 0 50% 50%; transform: rotate(-45deg);
-  background: radial-gradient(circle at 60% 60%, #fff3b0, #ffb63a 45%, #ff5a1a); box-shadow: 0 0 14px 6px #ff8a2a88; animation: flicker .25s infinite alternate; }
-@keyframes flicker { to { transform: rotate(-45deg) scale(.86, 1.08); box-shadow: 0 0 20px 9px #ff8a2a66; } }
-body[data-shape="tomb"] .glyphs { height: 22px; margin: 4px 4px 0; background-color: #4a3e2c; border: 1px solid #2a2116; box-shadow: inset 0 2px 4px #000a;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22'%3E%3Cg fill='none' stroke='%23d8b56a' stroke-width='1.6' opacity='.85'%3E%3Cpath d='M6 16 Q12 4 18 16 M12 16v4'/%3E%3Ccircle cx='32' cy='11' r='5'/%3E%3Ccircle cx='32' cy='11' r='1.5' fill='%23d8b56a'/%3E%3Cpath d='M44 18 L50 5 L56 18 Z'/%3E%3Cpath d='M64 5 v13 M60 9 h8 M60 14 h8'/%3E%3Cpath d='M76 11 a4 4 0 1 1 8 0 a6 6 0 1 1 -12 0'/%3E%3Cpath d='M92 18 l4-6 4 6 4-6 4 6'/%3E%3C/g%3E%3C/svg%3E");
-  background-repeat: repeat-x; background-position: center; }
-body[data-shape="tomb"] .playlist li { border-bottom: 1px solid #3a2a12; }
-
-/* ===== Lab: a cartoon science lab with dripping goo and bubbling tubes ===== */
-body[data-shape="lab"] {
-  --desk: linear-gradient(#ffffff0d 1px, transparent 1px) 0 0/24px 24px, linear-gradient(90deg, #ffffff0d 1px, transparent 1px) 0 0/24px 24px, #1b2b3a;
-  --win: linear-gradient(#0000000f 1px, transparent 1px) 0 0/14px 14px, linear-gradient(90deg, #0000000f 1px, transparent 1px) 0 0/14px 14px, #e9f6f2;
-  --hi: #ffffff; --lo: #111;
-  --title: #111; --title-fg: #b6ff3a;
-  --lcd: #142018; --lcd-fg: #b6ff3a; --lcd-dim: #2e4a1e;
-  --btn: #ffd23a; --btn-fg: #111; --btn-edge: #111;
-  --accent: #ff4fa3; --track: #111;
-  --list: #ffffff; --list-fg: #111; --list-cur: #b6ff3a; --list-cur-fg: #111;
-  --font: Bangers, Impact, sans-serif; --radius: 10px;
-  --vis-hue: 90; --vis-spread: 200; --vis-sat: 100; --vis-bg: 8,16,10;
-}
-body[data-shape="lab"] .win { border: 3px solid #111; border-radius: 255px 14px 225px 14px / 14px 225px 14px 255px; padding: 8px;
-  box-shadow: 5px 6px 0 #111; }
-body[data-shape="lab"] .win:nth-child(odd) { transform: rotate(-.6deg); } body[data-shape="lab"] .win:nth-child(even) { transform: rotate(.5deg); }
-body[data-shape="lab"] .titlebar { height: 26px; font-size: 16px; letter-spacing: .12em; border-radius: 8px; transform: rotate(-1deg); }
-body[data-shape="lab"] .titlebar .grip { background: repeating-linear-gradient(45deg, #ffd23a 0 6px, #111 6px 12px); height: 10px; opacity: 1; }
-body[data-shape="lab"] .titlebar .tb { font-family: Bangers, Impact, sans-serif; font-size: 12px; }
-body[data-shape="lab"] .transport button, body[data-shape="lab"] .transport .eject { border: 2px solid #111; box-shadow: 2px 3px 0 #111; border-radius: 10px; }
-body[data-shape="lab"] .transport button:nth-child(2) { background: #b6ff3a; }
-body[data-shape="lab"] .lcd { border: 2px solid #111; }
-body[data-shape="lab"] .playlist { font-family: Fredoka, sans-serif; border: 2px solid #111; }
-body[data-shape="lab"] #w-main { margin-top: 14px; padding-top: 22px; }
-body[data-shape="lab"] .goo { position: absolute; left: 0; right: 0; top: -2px; height: 30px; pointer-events: none; z-index: 2; }
-.goo svg { width: 100%; height: 100%; display: block; } .goo path { fill: #7dff3a; stroke: #111; stroke-width: 2; vector-effect: non-scaling-stroke; }
-body[data-shape="lab"] .bench { display: flex; align-items: flex-end; justify-content: center; gap: 12px; height: 64px; margin: 6px 4px 0;
-  border-bottom: 6px solid #8a5a2a; }
-.tube { position: relative; width: 18px; height: 54px; border: 2px solid #111; border-top: 0; border-radius: 0 0 10px 10px; background: #ffffff88; overflow: hidden; }
-.tube::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: var(--c); }
-.tube b, .flask b { position: absolute; bottom: 4px; width: 6px; height: 6px; border-radius: 50%; background: #fffc; animation: rise 1.8s infinite ease-in; }
-.tube b:nth-child(1) { left: 2px; } .tube b:nth-child(2) { left: 8px; animation-delay: .6s; } .tube b:nth-child(3) { left: 4px; animation-delay: 1.2s; }
-@keyframes rise { to { transform: translateY(-40px); opacity: 0; } }
-.flask { position: relative; width: 44px; height: 50px; background: #111; overflow: hidden;
-  clip-path: polygon(35% 0, 65% 0, 65% 30%, 100% 85%, 100% 100%, 0 100%, 0 85%, 35% 30%); }
-.flask::before { content: ""; position: absolute; left: 3px; right: 3px; bottom: 3px; height: 52%; background: #b46bff; border-radius: 0 0 4px 4px; }
-.flask::after { content: ""; position: absolute; inset: 3px 3px 30px; background: #e9f6f2; clip-path: polygon(33% 0, 67% 0, 67% 100%, 33% 100%); }
-.flask b:nth-child(1) { left: 14px; } .flask b:nth-child(2) { left: 24px; animation-delay: .9s; }
 .win.full { transform: none !important; clip-path: none !important; margin: 0 !important; border-radius: 0 !important; }
-body[data-shape="saucer"] #w-main .titlebar { width: 66%; margin: 0 auto; }
-body[data-shape="head"] #w-main { margin-left: 32px; margin-right: 32px; }
 .viz-tip { position: absolute; right: 8px; bottom: 6px; color: #fff; opacity: .55; font: 700 10px monospace; pointer-events: none; }
 .win.full .viz-tip { display: none; }
 .win.full { padding: 0; gap: 0; }
@@ -350,3 +249,6 @@ body[data-shape="head"] #w-main { margin-left: 32px; margin-right: 32px; }
 .win.full #screen { border: 0; border-radius: 0; cursor: zoom-out; }
 .win.full #modes { position: absolute; left: 0; right: 0; bottom: max(6px, env(safe-area-inset-bottom)); opacity: .5; }
 .win.full #modes:hover, .win.full .titlebar:hover { opacity: 1; }
+#modes { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+#modes::-webkit-scrollbar { display: none; }
+#modes button { flex: 0 0 auto; scroll-snap-align: start; }

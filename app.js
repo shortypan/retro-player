@@ -5,15 +5,12 @@
   const store = { get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } },
                   set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
-  /* ---------------- Look: skins (whole player) and color schemes ---------------- */
-  const SHAPES = [
-    ['classic', 'Classic', 'linear-gradient(90deg,#1c3f8c,#cfd4dd,#9aa1af)', '▶'],
-    ['saucer', 'Saucer', 'radial-gradient(ellipse at 50% 90%,#8a979e 30%,#0d2a2a 32%,#020608)', '🛸'],
-    ['head', 'Big Head', 'radial-gradient(circle,#c38bff 40%,#ffcf3f 42%)', '🎧'],
-    ['tomb', 'Lost Tomb', 'linear-gradient(160deg,#9a8a6e,#5a4e3a)', '🔥'],
-    ['lab', 'Goo Lab', 'linear-gradient(#7dff3a 0 30%,#e9f6f2 30%)', '🧪'],
-  ];
+  /* ---------------- Color schemes ---------------- */
   const COLORS = [
+    ['miami', 'Miami Sunset', 'linear-gradient(90deg,#ff4fa3,#ff9a3c,#2de2e6)'],
+    ['arcade', 'Arcade', 'linear-gradient(90deg,#24135e,#ffd23a,#ff4f4f)'],
+    ['vapor', 'Vaporwave', 'linear-gradient(90deg,#ff71ce,#b967ff,#01cdfe)'],
+    ['tv', '70s TV', 'linear-gradient(90deg,#e86a33 0 25%,#f2b134 25% 50%,#3a8a7a 50% 75%,#2a4a7a 75%)'],
     ['chrome', 'Chrome', 'linear-gradient(90deg,#1c3f8c,#cfd4dd,#9aa1af)'],
     ['neon', 'Neon Night', 'linear-gradient(90deg,#ff3fd8,#1c1438,#39ffd2)'],
     ['wood', 'Woodgrain', 'repeating-linear-gradient(95deg,#6b3f1f 0 6px,#7a4a26 6px 11px,#5e361a 11px 19px)'],
@@ -25,58 +22,31 @@
     ['beige', 'Office Beige', 'linear-gradient(90deg,#000080,#e6dcc4,#cfc3a6)'],
   ];
   let vis = { hue: 140, spread: 160, sat: 100, bg: '0,0,0', lcd: '#6dff9b' };
-  function refreshLook() {
+  function applyColors(id) {
+    if (!COLORS.some((s) => s[0] === id)) id = 'miami';
+    document.body.dataset.colors = id;
+    store.set('skin', id); // kept as "skin" so earlier choices still load
     const cs = getComputedStyle(document.body);
     const num = (v, d) => { const n = parseFloat(cs.getPropertyValue(v)); return isNaN(n) ? d : n; };
     vis = { hue: num('--vis-hue', 140), spread: num('--vis-spread', 120), sat: num('--vis-sat', 100),
             bg: cs.getPropertyValue('--vis-bg').trim() || '0,0,0', lcd: cs.getPropertyValue('--lcd-fg').trim() || '#6dff9b' };
-    const shape = document.body.dataset.shape, colors = document.body.dataset.colors;
-    document.querySelectorAll('#skinList .card').forEach((c) => c.classList.toggle('on', c.dataset.id === shape));
-    document.querySelectorAll('#colorList .card').forEach((c) => c.classList.toggle('on', shape === 'classic' && c.dataset.id === colors));
+    document.querySelectorAll('#colorList .card').forEach((c) => c.classList.toggle('on', c.dataset.id === id));
     if (typeof resize === 'function' && canvas) resize();
   }
-  function applyShape(id) {
-    if (!SHAPES.some((s) => s[0] === id)) id = 'classic';
-    document.body.dataset.shape = id;
-    store.set('shape', id);
-    refreshLook();
-  }
-  function applyColors(id) {
-    if (!COLORS.some((s) => s[0] === id)) id = 'chrome';
-    document.body.dataset.colors = id;
-    store.set('skin', id); // kept as "skin" so earlier choices still load
-    refreshLook();
-  }
-  function makeCards(box, list, onPick) {
-    list.forEach(([id, name, sw, icon]) => {
-      const b = document.createElement('button');
-      b.className = 'card';
-      b.dataset.id = id;
-      const s = document.createElement('span'); s.className = 'sw'; s.style.background = sw; s.textContent = icon || '';
-      const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
-      b.append(s, n);
-      b.addEventListener('click', () => onPick(id));
-      box.appendChild(b);
-    });
-  }
-  makeCards($('skinList'), SHAPES, applyShape);
-  makeCards($('colorList'), COLORS, (id) => { applyColors(id); applyShape('classic'); });
-  function openLook(tab) {
+  COLORS.forEach(([id, name, sw]) => {
+    const b = document.createElement('button');
+    b.className = 'card';
+    b.dataset.id = id;
+    const s = document.createElement('span'); s.className = 'sw'; s.style.background = sw;
+    const n = document.createElement('span'); n.className = 'nm'; n.textContent = name;
+    b.append(s, n);
+    b.addEventListener('click', () => applyColors(id));
+    $('colorList').appendChild(b);
+  });
+  $('colorBtn').addEventListener('click', () => {
     const w = $('w-look');
-    const same = !w.hidden && w.dataset.tab === tab;
-    w.hidden = same;
-    if (same) return;
-    w.dataset.tab = tab;
-    $('skinList').hidden = tab !== 'skins';
-    $('colorPane').hidden = tab !== 'colors';
-    document.querySelectorAll('#lookTabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
-    w.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-  $('skinBtn').addEventListener('click', () => openLook('skins'));
-  $('colorBtn').addEventListener('click', () => openLook('colors'));
-  $('lookTabs').addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (b) { $('w-look').hidden = true; openLook(b.dataset.tab); }
+    w.hidden = !w.hidden;
+    if (!w.hidden) w.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
   $('lookClose').addEventListener('click', () => { $('w-look').hidden = true; });
 
@@ -115,9 +85,8 @@
   const g = canvas.getContext('2d');
   const mini = $('mini');
   const mg = mini.getContext('2d');
-  const pupilL = $('pupilL'), pupilR = $('pupilR');
   let W = 0, H = 0, dpr = 1;
-  const MODES = ['synthwave', 'tunnel', 'bars', 'wave', 'kaleido'];
+  const MODES = ['synthwave', 'tunnel', 'orb', 'aurora', 'lava', 'mandala', 'stars', 'bars', 'wave'];
   let mode = 'synthwave', auto = false, autoTimer = 0, autoIndex = 0;
   const timeData = new Uint8Array(2048);
   const freqData = new Uint8Array(1024);
@@ -146,11 +115,11 @@
   }
   window.addEventListener('resize', resize);
 
-  const LABELS = { synthwave: 'SYNTHWAVE', tunnel: 'TUNNEL', bars: 'BARS', wave: 'WAVE', kaleido: 'KALEIDO' };
+  const LABELS = { synthwave: 'SYNTHWAVE', tunnel: 'TUNNEL', orb: 'PULSE ORB', aurora: 'AURORA', lava: 'LAVA LAMP', mandala: 'MANDALA', stars: 'STARFIELD', bars: 'BARS', wave: 'WAVE' };
   function setMode(m) {
     auto = m === 'auto';
     if (!auto && !MODES.includes(m)) m = 'synthwave';
-    if (auto) { autoTimer = 0; m = MODES[autoIndex]; }
+    if (auto) { autoTimer = 0; m = MODES[autoIndex % MODES.length]; }
     mode = m;
     store.set('vizMode', auto ? 'auto' : m);
     $('modeLabel').textContent = (auto ? 'AUTO · ' : '') + LABELS[m];
@@ -406,35 +375,129 @@
     g.globalCompositeOperation = 'source-over';
   }
 
-  /* --- Kaleido: spinning mirrored petals with zooming trails --- */
-  function drawKaleido(dt) {
-    g.save();
-    g.globalAlpha = 0.88;
-    g.translate(W / 2, H / 2);
-    g.rotate(0.01 + energy * 0.04);
-    g.scale(1.04 + pulse * 0.04, 1.04 + pulse * 0.04);
-    g.drawImage(canvas, -W / 2, -H / 2);
-    g.restore();
-    g.fillStyle = `rgba(${vis.bg},0.12)`;
-    g.fillRect(0, 0, W, H);
-    const cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.42, seg = 12;
-    g.globalCompositeOperation = 'lighter';
-    for (let k = 0; k < seg; k++) {
-      const a0 = (k / seg) * Math.PI * 2 + t * 0.5;
-      const v = smooth[(k % 6) * 8 + 4] || 0;
-      const r = R * (0.25 + v * 0.9);
-      g.beginPath();
-      g.moveTo(cx, cy);
-      g.quadraticCurveTo(cx + Math.cos(a0 + 0.35) * r * 1.2, cy + Math.sin(a0 + 0.35) * r * 1.2, cx + Math.cos(a0) * r, cy + Math.sin(a0) * r);
-      g.quadraticCurveTo(cx + Math.cos(a0 - 0.35) * r * 0.6, cy + Math.sin(a0 - 0.35) * r * 0.6, cx, cy);
-      g.fillStyle = col(k / seg, 55, 0.7);
-      g.fill();
+  /* --- Pulse Orb: one glowing orb that breathes with the bass, with soft rings on each beat --- */
+  const ripples = [];
+  let lastRipple = 0;
+  function drawOrb(dt) {
+    const cx = W / 2, cy = H / 2, M = Math.min(W, H);
+    const bgG = g.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(W, H) / 2);
+    bgG.addColorStop(0, col(0.6, 14 + pulse * 6)); bgG.addColorStop(1, col(0.8, 3));
+    g.fillStyle = bgG; g.fillRect(0, 0, W, H);
+    if (lastBeat !== lastRipple) { lastRipple = lastBeat; ripples.push({ r: M * 0.2, a: 0.8 }); }
+    if (!analyser || energy < 0.13) { if (!ripples.length || ripples[ripples.length - 1].r > M * 0.4) ripples.push({ r: M * 0.2, a: 0.5 }); }
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += dt * M * 0.35; rp.a -= dt * 0.45;
+      if (rp.a <= 0) { ripples.splice(i, 1); continue; }
+      g.beginPath(); g.arc(cx, cy, rp.r, 0, Math.PI * 2);
+      g.strokeStyle = col(0.35, 65, rp.a); g.lineWidth = 3 * dpr; g.stroke();
     }
+    const R = M * 0.2 * (1 + bass * 0.35 + pulse * 0.1);
+    const glow = g.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * 2.2);
+    glow.addColorStop(0, col(0.15, 60, 0.45)); glow.addColorStop(1, col(0.15, 60, 0));
+    g.fillStyle = glow; g.beginPath(); g.arc(cx, cy, R * 2.2, 0, Math.PI * 2); g.fill();
+    // The orb's edge bends gently with the music
+    const n = 72;
     g.beginPath();
-    g.arc(cx, cy, R * (0.08 + bass * 0.18 + pulse * 0.08), 0, Math.PI * 2);
-    g.fillStyle = col(0.5, 70, 0.9);
-    g.fill();
+    for (let i = 0; i <= n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const k = Math.abs(Math.sin(a * 1.5 + t * 0.3));
+      const rr = R * (1 + (smooth[Math.floor(k * 30)] || 0) * 0.12 + Math.sin(a * 3 + t) * 0.02);
+      const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+      i ? g.lineTo(x, y) : g.moveTo(x, y);
+    }
+    const body = g.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R * 1.1);
+    body.addColorStop(0, col(0.1, 82)); body.addColorStop(0.5, col(0.2, 58)); body.addColorStop(1, col(0.5, 38));
+    g.fillStyle = body; g.fill();
+  }
+
+  /* --- Aurora: slow ribbons of light that swell with the music --- */
+  function drawAurora() {
+    const bgG = g.createLinearGradient(0, 0, 0, H);
+    bgG.addColorStop(0, col(0.8, 4)); bgG.addColorStop(1, col(0.7, 12));
+    g.fillStyle = bgG; g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = 'lighter';
+    for (let k = 0; k < 4; k++) {
+      const base = H * (0.3 + k * 0.13);
+      const lvl = smooth[k * 14 + 2] || 0;
+      const thick = H * (0.06 + lvl * 0.16 + pulse * 0.02);
+      const pts = [];
+      for (let x = 0; x <= W + 12; x += 12 * dpr) {
+        const y = base + Math.sin(x / W * 4 + t * 0.4 + k * 1.7) * H * 0.09 + Math.sin(x / W * 9 - t * 0.25 * (k + 1)) * H * 0.035 * (1 + lvl);
+        pts.push([x, y]);
+      }
+      const grad = g.createLinearGradient(0, base - H * 0.3, 0, base + H * 0.3);
+      grad.addColorStop(0, col(k * 0.25, 55, 0)); grad.addColorStop(0.5, col(k * 0.25, 58, 0.55)); grad.addColorStop(1, col(k * 0.25 + 0.2, 55, 0));
+      g.fillStyle = grad;
+      g.beginPath();
+      pts.forEach(([x, y], i) => (i ? g.lineTo(x, y - thick) : g.moveTo(x, y - thick)));
+      for (let i = pts.length - 1; i >= 0; i--) g.lineTo(pts[i][0], pts[i][1] + thick);
+      g.closePath(); g.fill();
+    }
     g.globalCompositeOperation = 'source-over';
+  }
+
+  /* --- Lava Lamp: soft blobs drifting up and down, growing with the music --- */
+  const blobs = Array.from({ length: 7 }, (_, i) => ({ x: 0.2 + Math.random() * 0.6, y: Math.random(), vy: (Math.random() < 0.5 ? -1 : 1) * (0.03 + Math.random() * 0.04), r: 0.1 + Math.random() * 0.08, ph: Math.random() * 6, i }));
+  function drawLava(dt) {
+    const bgG = g.createLinearGradient(0, 0, 0, H);
+    bgG.addColorStop(0, col(0.75, 10)); bgG.addColorStop(1, col(0.6, 18));
+    g.fillStyle = bgG; g.fillRect(0, 0, W, H);
+    const M = Math.min(W, H), speed = 1 + energy * 2.5;
+    g.globalCompositeOperation = 'lighter';
+    for (const b of blobs) {
+      b.y += b.vy * dt * speed;
+      if (b.y < 0.08 || b.y > 0.92) { b.vy *= -1; b.y = Math.max(0.08, Math.min(0.92, b.y)); }
+      const x = (b.x + Math.sin(t * 0.2 + b.ph) * 0.08) * W, y = b.y * H;
+      const r = M * b.r * (1 + (smooth[b.i * 9 + 3] || 0) * 0.6 + pulse * 0.08);
+      const gr = g.createRadialGradient(x, y, 0, x, y, r * 1.6);
+      gr.addColorStop(0, col(b.i / 7 * 0.6, 62, 0.95)); gr.addColorStop(0.55, col(b.i / 7 * 0.6, 50, 0.6)); gr.addColorStop(1, col(b.i / 7 * 0.6, 40, 0));
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 1.6, 0, Math.PI * 2); g.fill();
+    }
+    g.globalCompositeOperation = 'source-over';
+  }
+
+  /* --- Mandala: rings of petals turning slowly, each ring following one part of the music --- */
+  function drawMandala() {
+    const cx = W / 2, cy = H / 2, M = Math.min(W, H);
+    const bgG = g.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(W, H) / 2);
+    bgG.addColorStop(0, col(0.7, 12)); bgG.addColorStop(1, col(0.8, 4));
+    g.fillStyle = bgG; g.fillRect(0, 0, W, H);
+    for (let L = 5; L >= 1; L--) {
+      const lvl = smooth[(L - 1) * 12 + 2] || 0;
+      const n = 6 + L * 2, rr = M * (0.07 + L * 0.075) * (1 + lvl * 0.15);
+      const len = M * (0.05 + L * 0.012) * (1 + lvl * 0.8 + pulse * 0.15);
+      const rot = t * 0.12 * (L % 2 ? 1 : -1) + L;
+      g.fillStyle = col(L / 5, 45 + L * 5, 0.9);
+      for (let i = 0; i < n; i++) {
+        const a = rot + (i / n) * Math.PI * 2;
+        g.beginPath();
+        g.ellipse(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, len, len * 0.42, a, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+    g.beginPath(); g.arc(cx, cy, M * (0.06 + bass * 0.05 + pulse * 0.02), 0, Math.PI * 2);
+    g.fillStyle = col(0.1, 75); g.fill();
+  }
+
+  /* --- Starfield: a calm cruise through the stars that speeds up with the beat --- */
+  const starsF = Array.from({ length: 260 }, () => ({ x: (Math.random() - 0.5) * 2, y: (Math.random() - 0.5) * 2, z: Math.random() * 3 + 0.1, k: Math.random() }));
+  function drawStars(dt) {
+    g.fillStyle = `rgba(${vis.bg},0.55)`; g.fillRect(0, 0, W, H);
+    const speed = 0.25 + energy * 1.6 + pulse * 1.2, f = Math.min(W, H) * 0.6;
+    g.lineCap = 'round';
+    for (const s of starsF) {
+      const pz = s.z;
+      s.z -= speed * dt;
+      if (s.z < 0.05) { s.x = (Math.random() - 0.5) * 2; s.y = (Math.random() - 0.5) * 2; s.z = 3; continue; }
+      const x = W / 2 + (s.x / s.z) * f, y = H / 2 + (s.y / s.z) * f;
+      const px = W / 2 + (s.x / pz) * f, py = H / 2 + (s.y / pz) * f;
+      if (x < 0 || x > W || y < 0 || y > H) { s.z = 0; continue; }
+      const near = 1 - s.z / 3;
+      g.strokeStyle = col(s.k * 0.5, 60 + near * 30, 0.3 + near * 0.7);
+      g.lineWidth = (0.6 + near * 2.4) * dpr;
+      g.beginPath(); g.moveTo(px, py); g.lineTo(x, y); g.stroke();
+    }
   }
 
   function drawMini() {
@@ -465,13 +528,12 @@
     else if (mode === 'tunnel') drawTunnel(dt);
     else if (mode === 'bars') drawBars();
     else if (mode === 'wave') drawWave();
-    else drawKaleido(dt);
+    else if (mode === 'orb') drawOrb(dt);
+    else if (mode === 'aurora') drawAurora();
+    else if (mode === 'lava') drawLava(dt);
+    else if (mode === 'mandala') drawMandala();
+    else drawStars(dt);
     drawMini();
-    if (document.body.dataset.shape === 'head') {
-      const x = Math.sin(t * 0.9) * 12, y = Math.cos(t * 0.6) * 6 - pulse * 10;
-      const sc = 1 + pulse * 0.5 + energy * 0.6;
-      pupilL.style.transform = pupilR.style.transform = `translate(${x}px,${y}px) scale(${sc})`;
-    }
     requestAnimationFrame(frame);
   }
 
@@ -623,8 +685,7 @@
   /* ---------------- Start ---------------- */
   $('volume').value = store.get('volume', '0.8');
   plainAudio.volume = volume();
-  applyColors(store.get('skin', 'chrome'));
-  applyShape(store.get('shape', 'classic'));
+  applyColors(store.get('skin', 'miami'));
   resize();
   setMode(store.get('vizMode', 'synthwave'));
   requestAnimationFrame(frame);
