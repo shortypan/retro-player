@@ -98,7 +98,7 @@
 
   // Color from the active skin. k moves across the skin's color range.
   const col = (k, light = 60, a = 1) => {
-    const h = (vis.hue + (k + Math.sin(drift) * 0.35) * vis.spread + 720) % 360;
+    const h = (vis.hue + (k * 0.6 + Math.sin(drift) * 0.15) * vis.spread + 720) % 360;
     return `hsla(${h},${vis.sat}%,${light}%,${a})`;
   };
 
@@ -384,7 +384,7 @@
   function drawOrb(dt) {
     const cx = W / 2, cy = H / 2, M = Math.min(W, H);
     const bgG = g.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(W, H) / 2);
-    bgG.addColorStop(0, col(0.6, 14 + pulse * 6)); bgG.addColorStop(1, col(0.8, 3));
+    bgG.addColorStop(0, col(0, 13 + pulse * 6)); bgG.addColorStop(1, `rgb(${vis.bg})`);
     g.fillStyle = bgG; g.fillRect(0, 0, W, H);
     if (lastBeat !== lastRipple) { lastRipple = lastBeat; ripples.push({ r: M * 0.2, a: 0.8 }); }
     if (!analyser || energy < 0.13) { if (!ripples.length || ripples[ripples.length - 1].r > M * 0.4) ripples.push({ r: M * 0.2, a: 0.5 }); }
@@ -417,7 +417,7 @@
   /* --- Aurora: slow ribbons of light that swell with the music --- */
   function drawAurora() {
     const bgG = g.createLinearGradient(0, 0, 0, H);
-    bgG.addColorStop(0, col(0.8, 4)); bgG.addColorStop(1, col(0.7, 12));
+    bgG.addColorStop(0, `rgb(${vis.bg})`); bgG.addColorStop(1, col(0.3, 11));
     g.fillStyle = bgG; g.fillRect(0, 0, W, H);
     g.globalCompositeOperation = 'lighter';
     for (let k = 0; k < 4; k++) {
@@ -444,7 +444,7 @@
   const blobs = Array.from({ length: 7 }, (_, i) => ({ x: 0.2 + Math.random() * 0.6, y: Math.random(), vy: (Math.random() < 0.5 ? -1 : 1) * (0.03 + Math.random() * 0.04), r: 0.1 + Math.random() * 0.08, ph: Math.random() * 6, i }));
   function drawLava(dt) {
     const bgG = g.createLinearGradient(0, 0, 0, H);
-    bgG.addColorStop(0, col(0.75, 10)); bgG.addColorStop(1, col(0.6, 18));
+    bgG.addColorStop(0, `rgb(${vis.bg})`); bgG.addColorStop(1, col(0, 15));
     g.fillStyle = bgG; g.fillRect(0, 0, W, H);
     const M = Math.min(W, H), speed = 1 + energy * 2.5;
     g.globalCompositeOperation = 'lighter';
@@ -454,7 +454,7 @@
       const x = (b.x + Math.sin(t * 0.2 + b.ph) * 0.08) * W, y = b.y * H;
       const r = M * b.r * (1 + (smooth[b.i * 9 + 3] || 0) * 0.6 + pulse * 0.08);
       const gr = g.createRadialGradient(x, y, 0, x, y, r * 1.6);
-      gr.addColorStop(0, col(b.i / 7 * 0.6, 62, 0.95)); gr.addColorStop(0.55, col(b.i / 7 * 0.6, 50, 0.6)); gr.addColorStop(1, col(b.i / 7 * 0.6, 40, 0));
+      gr.addColorStop(0, col(b.i / 7, 66, 1)); gr.addColorStop(0.55, col(b.i / 7, 56, 0.95)); gr.addColorStop(0.68, col(b.i / 7, 50, 0.5)); gr.addColorStop(1, col(b.i / 7, 45, 0));
       g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 1.6, 0, Math.PI * 2); g.fill();
     }
     g.globalCompositeOperation = 'source-over';
@@ -464,7 +464,7 @@
   function drawMandala() {
     const cx = W / 2, cy = H / 2, M = Math.min(W, H);
     const bgG = g.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(W, H) / 2);
-    bgG.addColorStop(0, col(0.7, 12)); bgG.addColorStop(1, col(0.8, 4));
+    bgG.addColorStop(0, col(0, 11)); bgG.addColorStop(1, `rgb(${vis.bg})`);
     g.fillStyle = bgG; g.fillRect(0, 0, W, H);
     for (let L = 5; L >= 1; L--) {
       const lvl = smooth[(L - 1) * 12 + 2] || 0;
@@ -484,10 +484,10 @@
   }
 
   /* --- Starfield: a calm cruise through the stars that speeds up with the beat --- */
-  const starsF = Array.from({ length: 260 }, () => ({ x: (Math.random() - 0.5) * 2, y: (Math.random() - 0.5) * 2, z: Math.random() * 3 + 0.1, k: Math.random() }));
+  const starsF = Array.from({ length: 380 }, () => ({ x: (Math.random() - 0.5) * 2, y: (Math.random() - 0.5) * 2, z: Math.random() * 3 + 0.1, k: Math.random() }));
   function drawStars(dt) {
     g.fillStyle = `rgba(${vis.bg},0.55)`; g.fillRect(0, 0, W, H);
-    const speed = 0.25 + energy * 1.6 + pulse * 1.2, f = Math.min(W, H) * 0.6;
+    const speed = 0.45 + energy * 1.8 + pulse * 1.4, f = Math.min(W, H) * 0.6;
     g.lineCap = 'round';
     for (const s of starsF) {
       const pz = s.z;
@@ -497,9 +497,11 @@
       const px = W / 2 + (s.x / pz) * f, py = H / 2 + (s.y / pz) * f;
       if (x < 0 || x > W || y < 0 || y > H) { s.z = 0; continue; }
       const near = 1 - s.z / 3;
-      g.strokeStyle = col(s.k * 0.5, 60 + near * 30, 0.3 + near * 0.7);
-      g.lineWidth = (0.6 + near * 2.4) * dpr;
-      g.beginPath(); g.moveTo(px, py); g.lineTo(x, y); g.stroke();
+      const c2 = col(s.k, 62 + near * 30, 0.45 + near * 0.55);
+      const size = (0.8 + near * near * 3.2) * dpr;
+      g.strokeStyle = c2; g.lineWidth = size;
+      g.beginPath(); g.moveTo(px - (x - px) * 2, py - (y - py) * 2); g.lineTo(x, y); g.stroke();
+      g.fillStyle = c2; g.beginPath(); g.arc(x, y, size * 0.75, 0, Math.PI * 2); g.fill();
     }
   }
 
