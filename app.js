@@ -229,7 +229,7 @@
     g.globalAlpha = 1;
     // Sun
     const R = Math.min(W * 0.26, H * 0.36) * (1 + pulse * 0.1 + bass * 0.06);
-    const sx = W / 2, sy = hz - R * 0.25;
+    const sx = W / 2, sy = hz - R * 0.5;
     g.save();
     g.beginPath(); g.rect(0, 0, W, hz); g.clip();
     const sun = g.createLinearGradient(0, sy - R, 0, sy + R);
@@ -237,9 +237,10 @@
     g.fillStyle = sun;
     g.beginPath(); g.arc(sx, sy, R, 0, Math.PI * 2); g.fill();
     g.fillStyle = col(0.85, 22);
-    for (let i = 0; i < 7; i++) {
-      const y = sy + R * (0.05 + i * 0.14) + ((t * 18 * dpr) % (R * 0.14));
-      g.fillRect(sx - R, y, R * 2, R * 0.02 + i * R * 0.012);
+    const step = R * 0.1;
+    for (let i = 0; i < 6; i++) {
+      const y = sy + R * 0.05 + i * step + ((t * 14 * dpr) % step);
+      g.fillRect(sx - R, y, R * 2, step * (0.15 + i * 0.12));
     }
     g.restore();
     // Mountains: their ridge is the spectrum, mirrored from the middle

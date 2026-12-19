@@ -333,9 +333,10 @@ body[data-shape="lab"] .bench { display: flex; align-items: flex-end; justify-co
 .tube b, .flask b { position: absolute; bottom: 4px; width: 6px; height: 6px; border-radius: 50%; background: #fffc; animation: rise 1.8s infinite ease-in; }
 .tube b:nth-child(1) { left: 2px; } .tube b:nth-child(2) { left: 8px; animation-delay: .6s; } .tube b:nth-child(3) { left: 4px; animation-delay: 1.2s; }
 @keyframes rise { to { transform: translateY(-40px); opacity: 0; } }
-.flask { position: relative; width: 44px; height: 50px; border: 2px solid #111; border-radius: 6px 6px 22px 22px / 6px 6px 26px 26px; background: #ffffff88; overflow: hidden;
+.flask { position: relative; width: 44px; height: 50px; background: #111; overflow: hidden;
   clip-path: polygon(35% 0, 65% 0, 65% 30%, 100% 85%, 100% 100%, 0 100%, 0 85%, 35% 30%); }
-.flask::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: #b46bff; }
+.flask::before { content: ""; position: absolute; left: 3px; right: 3px; bottom: 3px; height: 52%; background: #b46bff; border-radius: 0 0 4px 4px; }
+.flask::after { content: ""; position: absolute; inset: 3px 3px 30px; background: #e9f6f2; clip-path: polygon(33% 0, 67% 0, 67% 100%, 33% 100%); }
 .flask b:nth-child(1) { left: 14px; } .flask b:nth-child(2) { left: 24px; animation-delay: .9s; }
 .win.full { transform: none !important; clip-path: none !important; margin: 0 !important; border-radius: 0 !important; }
 body[data-shape="saucer"] #w-main .titlebar { width: 66%; margin: 0 auto; }
