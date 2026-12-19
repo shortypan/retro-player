@@ -12,6 +12,7 @@ body[data-colors="chrome"] {
   --vis-hue: 140; --vis-spread: 160; --vis-sat: 100; --vis-bg: 0,0,0;
 }
 body[data-colors="neon"] {
+  --win-fg: #c8b8ff;
   --desk: radial-gradient(ellipse at top, #2a0f4a, #05040c 70%);
   --win: linear-gradient(160deg, #1c1438, #0d0a1e);
   --hi: #5c3aa8; --lo: #050310;
@@ -24,6 +25,7 @@ body[data-colors="neon"] {
   --vis-hue: 170; --vis-spread: 140; --vis-sat: 100; --vis-bg: 0,0,0;
 }
 body[data-colors="wood"] {
+  --win-fg: #f3d9a4;
   --desk: radial-gradient(ellipse at top, #3a2a1c, #120b06 70%);
   --win: repeating-linear-gradient(95deg, #6b3f1f 0 6px, #7a4a26 6px 11px, #5e361a 11px 19px, #74452a 19px 26px);
   --hi: #a36a3d; --lo: #2a170a;
@@ -48,6 +50,7 @@ body[data-colors="bubblegum"] {
   --vis-hue: 300; --vis-spread: 90; --vis-sat: 90; --vis-bg: 40,10,50;
 }
 body[data-colors="terminal"] {
+  --win-fg: #2bff5a;
   --desk: #000;
   --win: #000;
   --hi: #2bff5a; --lo: #0d5a1f;
@@ -60,6 +63,7 @@ body[data-colors="terminal"] {
   --vis-hue: 130; --vis-spread: 0; --vis-sat: 100; --vis-bg: 0,0,0;
 }
 body[data-colors="ocean"] {
+  --win-fg: #9be8ff;
   --desk: radial-gradient(ellipse at top, #0d3a5c, #03101c 70%);
   --win: linear-gradient(180deg, #13507a, #0a2c48);
   --hi: #3fa0d8; --lo: #041626;
@@ -72,6 +76,7 @@ body[data-colors="ocean"] {
   --vis-hue: 190; --vis-spread: 60; --vis-sat: 100; --vis-bg: 0,6,14;
 }
 body[data-colors="lava"] {
+  --win-fg: #ffb380;
   --desk: radial-gradient(ellipse at top, #4a0d05, #0c0302 70%);
   --win: linear-gradient(180deg, #2a0a06, #120402);
   --hi: #8a2a12; --lo: #000;
@@ -109,6 +114,7 @@ body[data-colors="beige"] {
 }
 
 body[data-colors="miami"] {
+  --win-fg: #ffb8dc;
   --desk: radial-gradient(ellipse at top, #ff7eb3 0%, #6a2c91 45%, #120626 80%);
   --win: linear-gradient(180deg, #2b1050, #1a0833);
   --hi: #ff9ad5; --lo: #0a0216;
@@ -121,6 +127,7 @@ body[data-colors="miami"] {
   --vis-hue: 320; --vis-spread: 140; --vis-sat: 100; --vis-bg: 10,2,24;
 }
 body[data-colors="arcade"] {
+  --win-fg: #c9b8ff;
   --desk: radial-gradient(ellipse at top, #3a1d8a, #0c0626 75%);
   --win: linear-gradient(180deg, #24135e, #140a3a);
   --hi: #7d5cff; --lo: #05021a;
@@ -164,7 +171,7 @@ body { background: var(--desk); background-attachment: fixed; font-family: var(-
 button { font: inherit; cursor: pointer; }
 .stack { max-width: 520px; margin: 0 auto; padding: max(10px, env(safe-area-inset-top)) 8px 30px; display: flex; flex-direction: column; gap: 8px; }
 
-.win { background: var(--win); border-radius: var(--radius); padding: 4px;
+.win { color: var(--win-fg, var(--btn-fg)); background: var(--win); border-radius: var(--radius); padding: 4px;
   border: 1px solid var(--lo); box-shadow: inset 1px 1px 0 var(--hi), inset -1px -1px 0 var(--lo), 0 6px 18px #0007; }
 .titlebar { display: flex; align-items: center; gap: 6px; height: 22px; padding: 0 4px; border-radius: calc(var(--radius) * .6);
   background: var(--title); color: var(--title-fg); font: 700 11px/1 var(--font); letter-spacing: .15em; }

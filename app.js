@@ -187,10 +187,13 @@
   let gridScroll = 0;
   function drawSynthwave(dt) {
     const hz = H * 0.56;
+    // Synthwave keeps its classic sunset palette; one-color schemes (like Terminal) stay one color.
+    const mono = vis.spread === 0;
+    const sc = (h, l, a = 1) => mono ? col(0, l, a) : `hsla(${h},100%,${l}%,${a})`;
     const sky = g.createLinearGradient(0, 0, 0, hz);
-    sky.addColorStop(0, col(0.75, 6));
-    sky.addColorStop(0.6, col(0.85, 18));
-    sky.addColorStop(1, col(0.95, 34));
+    sky.addColorStop(0, sc(255, 7));
+    sky.addColorStop(0.6, sc(285, 20));
+    sky.addColorStop(1, sc(325, 38));
     g.fillStyle = sky;
     g.fillRect(0, 0, W, hz);
     g.fillStyle = '#fff';
@@ -202,10 +205,10 @@
     g.save();
     g.beginPath(); g.rect(0, 0, W, hz); g.clip();
     const sun = g.createLinearGradient(0, sy - R, 0, sy + R);
-    sun.addColorStop(0, col(0.15, 70)); sun.addColorStop(0.5, col(0.0, 60)); sun.addColorStop(1, col(0.9, 55));
+    sun.addColorStop(0, sc(50, 62)); sun.addColorStop(0.5, sc(20, 60)); sun.addColorStop(1, sc(330, 58));
     g.fillStyle = sun;
     g.beginPath(); g.arc(sx, sy, R, 0, Math.PI * 2); g.fill();
-    g.fillStyle = col(0.85, 22);
+    g.fillStyle = sc(300, 26);
     const step = R * 0.1;
     for (let i = 0; i < 7; i++) {
       const y = sy - R * 0.3 + i * step * 1.4 + ((t * 14 * dpr) % (step * 1.4));
@@ -224,19 +227,19 @@
     }
     g.lineTo(W, hz);
     g.closePath();
-    g.fillStyle = col(0.7, 9);
+    g.fillStyle = sc(265, 10);
     g.fill();
-    g.strokeStyle = col(0.45, 65);
+    g.strokeStyle = sc(185, 60);
     g.lineWidth = 2 * dpr;
     g.stroke();
     // Floor and grid
     const floor = g.createLinearGradient(0, hz, 0, H);
-    floor.addColorStop(0, col(0.8, 12)); floor.addColorStop(1, col(0.7, 4));
+    floor.addColorStop(0, sc(275, 14)); floor.addColorStop(1, sc(260, 4));
     g.fillStyle = floor;
     g.fillRect(0, hz, W, H - hz);
     gridScroll = (gridScroll + dt * (0.5 + energy * 3 + pulse * 2.5)) % 1;
     g.globalCompositeOperation = 'lighter';
-    const lineCol = col(0.05, 55 + pulse * 25);
+    const lineCol = sc(315 + Math.sin(drift) * 15, 58 + pulse * 22);
     for (let pass = 0; pass < 2; pass++) {
       g.strokeStyle = lineCol;
       g.globalAlpha = pass ? 1 : 0.35;
@@ -258,7 +261,7 @@
     g.globalAlpha = 1;
     // Horizon glow
     const glow = g.createLinearGradient(0, hz - 30 * dpr, 0, hz + 30 * dpr);
-    glow.addColorStop(0, 'rgba(0,0,0,0)'); glow.addColorStop(0.5, col(0.1, 50, 0.5 + pulse * 0.4)); glow.addColorStop(1, 'rgba(0,0,0,0)');
+    glow.addColorStop(0, 'rgba(0,0,0,0)'); glow.addColorStop(0.5, sc(320, 55, 0.5 + pulse * 0.4)); glow.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = glow;
     g.fillRect(0, hz - 30 * dpr, W, 60 * dpr);
     g.globalCompositeOperation = 'source-over';
