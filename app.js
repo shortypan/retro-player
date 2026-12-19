@@ -238,8 +238,8 @@
     g.beginPath(); g.arc(sx, sy, R, 0, Math.PI * 2); g.fill();
     g.fillStyle = col(0.85, 22);
     const step = R * 0.1;
-    for (let i = 0; i < 6; i++) {
-      const y = sy + R * 0.05 + i * step + ((t * 14 * dpr) % step);
+    for (let i = 0; i < 7; i++) {
+      const y = sy - R * 0.3 + i * step * 1.4 + ((t * 14 * dpr) % (step * 1.4));
       g.fillRect(sx - R, y, R * 2, step * (0.15 + i * 0.12));
     }
     g.restore();
@@ -250,7 +250,7 @@
     for (let i = 0; i <= n; i++) {
       const k = Math.abs(i - n / 2) / (n / 2);
       const v = smooth[Math.floor((1 - k) * 40)] || 0;
-      const base = (0.25 + 0.75 * k) * H * 0.14;
+      const base = (0.08 + 0.92 * k * k) * H * 0.14;
       g.lineTo((i / n) * W, hz - base - v * H * 0.22 * (0.3 + k));
     }
     g.lineTo(W, hz);
